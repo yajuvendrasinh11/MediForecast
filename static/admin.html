@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicare AI — Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface2: #263347;
+            --border: #334155;
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --danger: #ef4444;
+            --danger-dark: #dc2626;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --radius: 14px;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ── TOPBAR ── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .topbar-brand span {
+            color: var(--text);
+        }
+
+        .admin-badge {
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.15rem 0.55rem;
+            border-radius: 6px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .topbar-user {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .topbar-user strong {
+            color: var(--text);
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            border-radius: 8px;
+            padding: 0.4rem 1rem;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* ── MAIN LAYOUT ── */
+        .admin-main {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* ── STATS CARDS ── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.4rem 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card.clickable-stat {
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-card.clickable-stat:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            border-color: rgba(255, 255, 255, 0.15);
+            background: linear-gradient(145deg, var(--surface), var(--surface2));
+        }
+
+        .stat-card.clickable-stat:active {
+            transform: translateY(0);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.purple {
+            background: rgba(99, 102, 241, 0.15);
+        }
+
+        .stat-icon.green {
+            background: rgba(34, 197, 94, 0.12);
+        }
+
+        .stat-icon.amber {
+            background: rgba(245, 158, 11, 0.12);
+        }
+
+        .stat-info {
+            min-width: 0;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ── SECTIONS ── */
+        .section-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface2);
+        }
+
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-count {
+            font-size: 0.8rem;
+            background: var(--border);
+            color: var(--text-muted);
+            padding: 0.15rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        .refresh-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.35rem 0.9rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.82rem;
+            transition: all 0.2s;
+        }
+
+        .refresh-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* ── TABLES ── */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        thead th {
+            text-align: left;
+            padding: 0.75rem 1.2rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            background: var(--surface2);
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: var(--surface2);
+        }
+
+        tbody td {
+            padding: 0.85rem 1.2rem;
+            vertical-align: middle;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .pill-admin {
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+        }
+
+        .pill-user {
+            background: rgba(34, 197, 94, 0.1);
+            color: #86efac;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            padding: 0.3rem 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.82rem;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .delete-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* symptom tags */
+        .symptom-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .s-tag {
+            background: rgba(99, 102, 241, 0.12);
+            color: #a5b4fc;
+            font-size: 0.75rem;
+            padding: 0.15rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--success);
+            border-radius: 10px;
+            padding: 0.85rem 1.4rem;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow);
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.error {
+            border-left-color: var(--danger);
+        }
+
+        /* ── AUTH GATE ── */
+        #auth-gate {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        #auth-gate a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Auth gate shown if not admin -->
+    <div id="auth-gate">
+        <div style="font-size:3rem">🔒</div>
+        <p>Admin access required.</p>
+        <a href="/">← Back to login</a>
+    </div>
+
+    <!-- Topbar -->
+    <header class="topbar" id="topbar" style="display:none">
+        <div class="topbar-brand">
+            🏥 Medicare<span>AI</span>
+            <span class="admin-badge">Admin</span>
+        </div>
+        <div class="topbar-right">
+            <span class="topbar-user">Logged in as <strong id="admin-username">admin</strong></span>
+            <button class="logout-btn" id="logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="admin-main" id="admin-main" style="display:none">
+
+        <!-- Stats -->
+        <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon purple">👥</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-users">—</div>
+                    <div class="stat-label">Registered Users</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">🔬</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-searches">—</div>
+                    <div class="stat-label">Total Searches</div>
+                </div>
+            </div>
+            <!-- Added Knowledge Base Stats -->
+            <div class="stat-card">
+                <div class="stat-icon amber" style="background:rgba(239, 68, 68, 0.12);color:var(--danger)">💊</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-system-medicines">—</div>
+                    <div class="stat-label">Medicine Database</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple" style="background:rgba(139, 92, 246, 0.12);color:#a78bfa">🧬</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-system-diseases">—</div>
+                    <div class="stat-label">Mapped Diseases</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green" style="background:rgba(16, 185, 129, 0.12);color:#34d399">📝</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-system-symptoms">—</div>
+                    <div class="stat-label">Model Symptoms</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics & Analysis Section -->
+        <div class="section-card" id="analysis-section">
+            <div class="section-header">
+                <div class="section-title">
+                    📊 Statistics & Analysis
+                </div>
+                <button class="refresh-btn" onclick="loadStats()">↻ Refresh Data</button>
+            </div>
+            <div class="analysis-content" style="padding: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                
+                <!-- Top Diseases -->
+                <div class="analysis-box">
+                    <h3 style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+                        🔥 Top Predicted Conditions
+                    </h3>
+                    <div style="height: 300px; position: relative;">
+                        <canvas id="diseasesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Symptoms -->
+                <div class="analysis-box">
+                    <h3 style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+                        🔍 Most Searched Symptoms
+                    </h3>
+                    <div style="height: 300px; position: relative;">
+                        <canvas id="symptomsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Search Trends -->
+                <div class="analysis-box">
+                    <h3 style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+                        📈 7-Day Search Trends
+                    </h3>
+                    <div style="height: 300px; position: relative;">
+                        <canvas id="trendsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Management -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    👤 User Management
+                    <span class="section-count" id="user-count">0 users</span>
+                </div>
+                <button class="refresh-btn" onclick="loadUsers()">↻ Refresh</button>
+            </div>
+            <div class="table-wrap">
+                <table id="users-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Registered At</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-tbody">
+                        <tr>
+                            <td colspan="5" class="empty-state">Loading…</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Search History -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    📋 Search History
+                    <span class="section-count" id="history-count">0 records</span>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="refresh-btn" onclick="loadHistory()">↻ Refresh</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table id="history-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Timestamp</th>
+                            <th>Username</th>
+                            <th>Symptom Searched</th>
+                            <th>Predicted Disease</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody">
+                        <tr>
+                            <td colspan="7" class="empty-state">Loading…</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/admin.js?v=36"></script>
+</body>
+
+</html>

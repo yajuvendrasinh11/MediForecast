@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicare AI - Health Consultant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css?v=22">
+</head>
+
+<body>
+    <div class="bg-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="panel auth-panel">
+            <div style="margin-bottom: 2rem;">
+                <img src="/static/medical_logo.png?v=2" alt="Medicare AI Logo" class="animated-logo"
+                    style="height: 120px; margin-bottom: 0.5rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+            </div>
+
+            <form id="auth-form">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder=" " required autocomplete="off">
+                    <label>Username</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder=" " required autocomplete="off">
+                    <label>Password</label>
+                </div>
+                <div class="toggle-wrap">
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-password">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="toggle-label">Show Password</span>
+                </div>
+                <button type="submit" class="primary-btn" id="auth-btn">Sign In</button>
+            </form>
+            <div class="auth-switch">
+                <span id="auth-switch-text">New patient? <a href="#" id="toggle-auth">Register here</a></span>
+            </div>
+            <div id="auth-error" class="error-text"></div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="dashboard hidden">
+        <header class="dashboard-header" style="padding: 1.5rem 2.5rem;">
+            <div class="logo">
+                <img src="/static/medical_logo.png?v=2" alt="Medicare AI Logo" class="animated-logo"
+                    style="height: 80px; border-radius: 12px; box-shadow: var(--shadow-sm);">
+                <h1 style="margin: 0; font-size: 2.5rem; font-weight: 800; color: var(--primary-hover);">Medicare AI
+                </h1>
+            </div>
+            <div class="user-info">
+                <span id="user-display"></span>
+                <button id="logout-btn" class="secondary-btn">Sign Out</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="panel">
+                <h2>Clinical Health Assessment</h2>
+                <p>Select your presenting symptoms below. Our advanced AI clinical system will analyze the data to
+                    predict potential conditions and generate comprehensive treatment plans.</p>
+
+                <div class="search-box">
+                    <input type="text" id="symptom-search" placeholder="Search for symptoms (e.g., fever, headache)...">
+                </div>
+
+                <div class="az-filter" id="az-filter">
+                    <!-- Loaded dynamically -->
+                </div>
+
+                <div class="symptom-tags-container" id="available-symptoms">
+                    <!-- Loaded dynamically -->
+                </div>
+
+                <div class="selected-symptoms" id="selected-symptoms">
+                    <h3>Presenting Symptoms</h3>
+                    <div class="tags" id="selected-tags"></div>
+                </div>
+
+                <div class="predict-actions">
+                    <button id="predict-btn" class="primary-btn" disabled>🔬 Generate Health Report</button>
+                    <button id="clear-selection-btn" class="secondary-btn" style="display:none;">✕ Clear
+                        Selection</button>
+                </div>
+                <div id="predict-error" class="error-text"></div>
+            </section>
+
+            <!-- Multi-reports container: each predict call adds a card here -->
+            <section id="all-reports-section" class="hidden">
+                <div class="reports-header">
+                    <h2>📊 Diagnostic Reports</h2>
+                    <button id="clear-reports-btn" class="secondary-btn">🗑 Clear All Reports</button>
+                </div>
+                <div id="reports-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="/static/app.js?v=30"></script>
+</body>
+
+</html>

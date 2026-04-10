@@ -1,0 +1,12 @@
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt
+python-multipart
+sqlalchemy
+pydantic
+email-validator
+uvicorn
+fastapi
+scikit-learn
+pandas
+numpy
