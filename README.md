@@ -7,7 +7,6 @@
 
 **Medicare AI** is a state-of-the-art, AI-powered healthcare recommendation platform designed to bridge medical informatics with clinical guidance. It leverages advanced Machine Learning to analyze user-reported symptoms, predict potential medical conditions, and provide comprehensive, actionable treatment plans.
 
-![Medicare AI Preview](static/readme_preview.png)
 
 ## ✨ Key Features
 
